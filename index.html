@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Henry Flores – Portafolio</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="top">
+    <nav class="wrap">
+      <a class="logo" href="#inicio" aria-label="Henry Flores, ir al inicio">
+        <svg class="draw" viewBox="331 351 607 557" aria-hidden="true">
+          <polygon class="v" style="--n:0" points="498,371 567,371 422,667 351,667"/>
+          <polygon class="v" style="--n:1" points="730,371 794,371 554,888 539,783"/>
+          <polygon class="h" style="--n:2" points="490,496 690,496 665,552 462,552"/>
+          <polygon class="h" style="--n:3" points="700,522 918,522 884,578 672,578"/>
+          <polygon class="h" style="--n:4" points="650,636 849,636 817,688 625,688"/>
+        </svg>
+      </a>
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><button class="theme-btn" id="theme-btn" type="button">Modo oscuro</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <h1 id="name"><span class="line">Henry</span><span class="line">Flores</span></h1>
+        <p class="role">Soy <span id="role">estudiante</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="lead">Aprendo a crear páginas web claras, simples y fáciles de usar.</p>
+        <a class="btn" href="#proyectos">Ver mis proyectos</a>
+      </div>
+    </section>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><polygon id="hf-shape" points="794,371 730,371 674,496 507,496 567,371 498,371 351,667 422,667 480,552 647,552 539,783 554,888 647,688 817,688 849,636 671,636 698,578 884,578 918,522 724,522"/></defs></svg>
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <div class="group"><svg class="mk" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk out" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk out" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk out" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk out" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk out" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk out" viewBox="331 351 607 557"><use href="#hf-shape"/></svg></div>
+        <div class="group"><svg class="mk" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk out" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk out" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk out" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk out" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk out" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk" viewBox="331 351 607 557"><use href="#hf-shape"/></svg><svg class="mk out" viewBox="331 351 607 557"><use href="#hf-shape"/></svg></div>
+      </div>
+    </div>
+
+    <section id="proyectos">
+      <div class="wrap">
+        <h2 data-reveal>Proyectos</h2>
+        <article class="proj" data-reveal>
+          <div class="meta">2026<br>Sitio web</div>
+          <div>
+            <h3>Mi portafolio</h3>
+            <p>Esta misma página: la diseñé con HTML, CSS y JavaScript para presentar quién soy y lo que estoy aprendiendo.</p>
+          </div>
+        </article>
+        <article class="proj" data-reveal>
+          <div class="meta">2027<br>Planeado</div>
+          <div>
+            <h3>Bot de Discord</h3>
+            <p>Crearé un bot con comandos propios, moderación básica y respuestas automáticas. Con él aprenderé a trabajar con APIs y eventos, y a mantener un programa funcionando en línea.</p>
+          </div>
+        </article>
+        <article class="proj" data-reveal>
+          <div class="meta">2028<br>Planeado</div>
+          <div>
+            <h3>Plataforma web para un negocio</h3>
+            <p>Desarrollaré una web completa para un negocio real, con servidor, base de datos y cuentas de usuario con inicio de sesión. Para lograrlo, dominaré TypeScript y empezaré a programar en Rust.</p>
+          </div>
+        </article>
+        <article class="proj" data-reveal>
+          <div class="meta">2029<br>Planeado</div>
+          <div>
+            <h3>Código abierto, webs y servidores</h3>
+            <p>Colaboraré en proyectos de código abierto junto a otros desarrolladores, y seguiré construyendo y publicando webs y servidores que otras personas puedan usar.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sobre-mi">
+      <div class="wrap">
+        <h2 data-reveal>Sobre mí</h2>
+        <div class="about">
+          <div data-reveal>
+            <p>Soy Henry Flores, tengo 17 años y soy salvadoreño y estadounidense. Estudio bachillerato y me apasiona la programación.</p>
+            <p>Programo en JavaScript y CSS, y estoy aprendiendo TypeScript, Rust y otros lenguajes. Me estoy preparando para crear proyectos con bases de datos y para trabajar con las APIs de Discord.</p>
+          </div>
+          <ul class="skills">
+            <li data-reveal>HTML</li><li data-reveal>CSS</li><li data-reveal>JavaScript</li><li data-reveal>TypeScript (aprendiendo)</li><li data-reveal>Rust (aprendiendo)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="wrap">
+        <h2 data-reveal>Contacto</h2>
+        <a class="mail" data-reveal href="mailto:hnryflorss@gmail.com">hnryflorss@gmail.com</a>
+        <div class="links" data-reveal>
+          <a href="https://github.com/hnryflors" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.instagram.com/hnryorllana/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Henry Flores</div>
+  </footer>
+</body>
+</html>
