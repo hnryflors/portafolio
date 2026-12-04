@@ -252,14 +252,14 @@
       id: "oryn", year: "2026", cat: "bots", status: "progress", logo: "oryn.png",
       since: { at: "2026-12-04T21:16:50Z", key: "clock_oryn" },   // creado en ese momento
       shot: {
-        src: "oryn-banner.png", wide: true, w: 1400, h: 467,
+        src: "oryn-banner.png", wide: true, w: 1400, h: 494,
         alt: {
-          es: "Banner de Oryn: el robot mascota haciendo un saludo, junto a las palabras “Oryn, tu servidor, bajo control”",
-          en: "Oryn banner: the robot mascot giving a salute, next to the words “Oryn, your server, under control”",
-          de: "Oryn-Banner: das Roboter-Maskottchen salutiert neben den Worten „Oryn, dein Server unter Kontrolle“",
-          it: "Banner di Oryn: la mascotte robot che fa il saluto, accanto alle parole «Oryn, il tuo server sotto controllo»",
-          fr: "Bannière d’Oryn\u00a0: le robot mascotte faisant un salut, à côté des mots «\u00a0Oryn, ton serveur sous contrôle\u00a0»",
-          pt: "Banner do Oryn: o robô mascote fazendo continência, ao lado das palavras “Oryn, seu servidor sob controle”"
+          es: "Banner de Oryn: el robot mascota haciendo un saludo, junto al logo y la palabra “Moderación”, con estrellas y una luna",
+          en: "Oryn banner: the robot mascot giving a salute, next to the logo and the word “Moderation”, with stars and a moon",
+          de: "Oryn-Banner: das Roboter-Maskottchen salutiert neben dem Logo und dem Wort „Moderation“, mit Sternen und einem Mond",
+          it: "Banner di Oryn: la mascotte robot che fa il saluto, accanto al logo e alla parola «Moderazione», con stelle e una luna",
+          fr: "Bannière d’Oryn\u00a0: le robot mascotte faisant un salut, à côté du logo et du mot «\u00a0Modération\u00a0», avec des étoiles et une lune",
+          pt: "Banner do Oryn: o robô mascote fazendo continência, ao lado do logo e da palavra “Moderação”, com estrelas e uma lua"
         }
       },
       name: {
