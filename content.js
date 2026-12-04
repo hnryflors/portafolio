@@ -15,6 +15,161 @@
     instagram: "https://www.instagram.com/hnryorllana/"
   };
 
+  // Enlace para invitar a Oryn a un servidor. Pégalo entre las comillas
+  // (Discord Developer Portal → tu aplicación → OAuth2 → URL Generator).
+  // Mientras esté vacío, el botón "Invitar" de Oryn no se muestra.
+  const ORYN_INVITE = "https://discord.com/oauth2/authorize?client_id=1578510134194475090&permissions=8&integration_type=0&scope=bot+applications.commands";
+
+  // Comandos de cada bot (la página los muestra en la sección "Comandos").
+  // cmd y args no se traducen; desc se escribe una vez por idioma.
+  // "more: true" añade la línea "…y más comandos".
+  const COMMANDS = {
+    tickr: {
+      name: "Tickr",
+      items: [
+      {
+        cmd: "/ayuda",
+        desc: {
+          es: "Muestra la lista de comandos y el enlace a mi portafolio.",
+          en: "Shows the list of commands and a link to my portfolio.",
+          de: "Zeigt die Liste der Befehle und einen Link zu meinem Portfolio.",
+          it: "Mostra l’elenco dei comandi e il link al mio portfolio.",
+          fr: "Affiche la liste des commandes et un lien vers mon portfolio.",
+          pt: "Mostra a lista de comandos e o link do meu portfólio."
+        }
+      },
+      {
+        cmd: "/precio", args: "ticker",
+        desc: {
+          es: "Cotización actual, variación y rangos. Incluye botones para ver gráficos de 1D, 1M, 6M y 1A.",
+          en: "Current quote, change and ranges. Includes buttons to view 1D, 1M, 6M and 1Y charts.",
+          de: "Aktueller Kurs, Veränderung und Spannen. Mit Schaltflächen für Diagramme über 1 Tag, 1 Monat, 6 Monate und 1 Jahr.",
+          it: "Quotazione attuale, variazione e intervalli. Include pulsanti per i grafici a 1G, 1M, 6M e 1A.",
+          fr: "Cours actuel, variation et fourchettes. Avec des boutons pour afficher les graphiques sur 1 jour, 1 mois, 6 mois et 1 an.",
+          pt: "Cotação atual, variação e faixas. Inclui botões para ver gráficos de 1D, 1M, 6M e 1A."
+        }
+      },
+      {
+        cmd: "/grafico", args: "ticker [periodo] [tipo]",
+        desc: {
+          es: "Gráfico de línea o de velas con volumen, de 1 día a 5 años.",
+          en: "Line or candlestick chart with volume, from 1 day to 5 years.",
+          de: "Linien- oder Kerzendiagramm mit Handelsvolumen, von 1 Tag bis 5 Jahre.",
+          it: "Grafico a linea o a candele con volumi, da 1 giorno a 5 anni.",
+          fr: "Graphique en courbes ou en chandeliers avec volumes, de 1 jour à 5 ans.",
+          pt: "Gráfico de linha ou de velas com volume, de 1 dia a 5 anos."
+        }
+      },
+      {
+        cmd: "/comparar", args: "t1 t2 [t3] [periodo]",
+        desc: {
+          es: "Compara el rendimiento porcentual de 2 o 3 activos.",
+          en: "Compares the percentage performance of 2 or 3 assets.",
+          de: "Vergleicht die prozentuale Entwicklung von 2 oder 3 Werten.",
+          it: "Confronta il rendimento percentuale di 2 o 3 titoli.",
+          fr: "Compare la performance en pourcentage de 2 ou 3 actifs.",
+          pt: "Compara o desempenho percentual de 2 ou 3 ativos."
+        }
+      },
+      {
+        cmd: "/buscar", args: "nombre",
+        desc: {
+          es: "Encuentra el ticker de una empresa por su nombre (por ejemplo, apple).",
+          en: "Finds a company’s ticker by its name (for example, apple).",
+          de: "Findet das Kürzel (Ticker) eines Unternehmens anhand seines Namens (zum Beispiel apple).",
+          it: "Trova il ticker di un’azienda dal suo nome (per esempio, apple).",
+          fr: "Trouve le ticker d’une entreprise à partir de son nom (par exemple, apple).",
+          pt: "Encontra o ticker de uma empresa pelo nome (por exemplo, apple)."
+        }
+      },
+      {
+        cmd: "/mercado",
+        desc: {
+          es: "Resumen de índices, bitcoin, oro y petróleo.",
+          en: "Summary of indices, bitcoin, gold and oil.",
+          de: "Überblick über Indizes, Bitcoin, Gold und Öl.",
+          it: "Riepilogo di indici, bitcoin, oro e petrolio.",
+          fr: "Résumé des indices, du bitcoin, de l’or et du pétrole.",
+          pt: "Resumo de índices, bitcoin, ouro e petróleo."
+        }
+      },
+      {
+        cmd: "/top",
+        desc: {
+          es: "Las acciones que más suben y más bajan hoy (mercado de EE. UU.).",
+          en: "The stocks rising and falling the most today (US market).",
+          de: "Die Aktien mit den größten Gewinnen und Verlusten heute (US-Markt).",
+          it: "Le azioni che salgono e scendono di più oggi (mercato USA).",
+          fr: "Les actions qui montent et baissent le plus aujourd’hui (marché américain).",
+          pt: "As ações que mais sobem e mais caem hoje (mercado dos EUA)."
+        }
+      }
+      ]
+    },
+    oryn: {
+      name: "Oryn",
+      more: true,
+      legend: "commands_legend_oryn",
+      items: [
+      {
+        cmd: "!ayuda",
+        desc: {
+          es: "Muestra la lista de comandos de Oryn.",
+          en: "Shows Oryn’s list of commands.",
+          de: "Zeigt die Liste der Befehle von Oryn.",
+          it: "Mostra l’elenco dei comandi di Oryn.",
+          fr: "Affiche la liste des commandes d’Oryn.",
+          pt: "Mostra a lista de comandos do Oryn."
+        }
+      },
+      {
+        cmd: "!kick", args: "[usuario] [motivo]",
+        desc: {
+          es: "Expulsa a un miembro del servidor.",
+          en: "Kicks a member out of the server.",
+          de: "Wirft ein Mitglied aus dem Server.",
+          it: "Espelle un membro dal server.",
+          fr: "Expulse un membre du serveur.",
+          pt: "Expulsa um membro do servidor."
+        }
+      },
+      {
+        cmd: "!ban", args: "[usuario] [motivo]",
+        desc: {
+          es: "Banea a un miembro del servidor.",
+          en: "Bans a member from the server.",
+          de: "Sperrt ein Mitglied vom Server.",
+          it: "Banna un membro dal server.",
+          fr: "Bannit un membre du serveur.",
+          pt: "Bane um membro do servidor."
+        }
+      },
+      {
+        cmd: "!timeout", args: "[usuario] [tiempo] [motivo]",
+        desc: {
+          es: "Silencia a un miembro por un tiempo.",
+          en: "Mutes a member for a set time.",
+          de: "Schaltet ein Mitglied für eine bestimmte Zeit stumm.",
+          it: "Silenzia un membro per un certo tempo.",
+          fr: "Rend un membre muet pendant un certain temps.",
+          pt: "Silencia um membro por um tempo."
+        }
+      },
+      {
+        cmd: "!warn", args: "[usuario] [motivo]",
+        desc: {
+          es: "Le pone una advertencia a un miembro. Queda en su historial y, al llegar a 3, se le silencia automáticamente.",
+          en: "Gives a member a warning. It’s saved in their history and, at 3, they’re muted automatically.",
+          de: "Verwarnt ein Mitglied. Die Verwarnung landet in seinem Verlauf, und bei 3 wird es automatisch stummgeschaltet.",
+          it: "Dà un avvertimento a un membro. Resta nel suo storico e, al terzo, viene silenziato automaticamente.",
+          fr: "Donne un avertissement à un membre. Il est conservé dans son historique et, au 3e, le membre est mis en sourdine automatiquement.",
+          pt: "Dá uma advertência a um membro. Fica no histórico dele e, na 3ª, ele é silenciado automaticamente."
+        }
+      }
+      ]
+    }
+  };
+
   const SKILLS = [
     { name: "HTML" },
     { name: "CSS" },
@@ -38,6 +193,16 @@
       wins_title: "Lo logrado",
       learning: "aprendiendo",
       link_invite: "Invitar a tu servidor",
+      nav_commands: "Comandos",
+      commands_title: "Comandos",
+      commands_intro: "Todo lo que pueden hacer mis bots. Tickr usa comandos slash (/) y Oryn usa el prefijo (!).",
+      commands_legend: "Lo que va entre [corchetes] es opcional.",
+      commands_legend_oryn: "Lo que va entre [corchetes] lo escribes tú, por ejemplo el usuario o el motivo.",
+      commands_more: "…y más comandos de moderación.",
+      cmd_tabs_label: "Elegir bot",
+      mascot_hi: "¡Hola! Soy Oryn.",
+      mascot_label: "Oryn, la mascota del bot de moderación",
+      mascot_close: "Ocultar a Oryn",
       clock_tickr: "Tickr fue creado hace", clock_oryn: "Oryn fue creado hace",
       unit_days: "días", unit_hours: "horas", unit_minutes: "min", unit_seconds: "seg",
       about_p1: "Soy Henry Flores, tengo 17 años y soy salvadoreño y estadounidense. Estudio bachillerato y me apasiona la programación.",
@@ -61,6 +226,16 @@
       wins_title: "What’s done so far",
       learning: "learning",
       link_invite: "Add to your server",
+      nav_commands: "Commands",
+      commands_title: "Commands",
+      commands_intro: "Everything my bots can do. Tickr uses slash commands (/) and Oryn uses a prefix (!).",
+      commands_legend: "Anything in [brackets] is optional.",
+      commands_legend_oryn: "Whatever is in [brackets] is what you type, such as the user or the reason.",
+      commands_more: "…and more moderation commands.",
+      cmd_tabs_label: "Choose a bot",
+      mascot_hi: "Hi! I’m Oryn.",
+      mascot_label: "Oryn, the moderation bot’s mascot",
+      mascot_close: "Hide Oryn",
       clock_tickr: "Tickr was created this long ago", clock_oryn: "Oryn was created this long ago",
       unit_days: "days", unit_hours: "hours", unit_minutes: "min", unit_seconds: "sec",
       about_p1: "I’m Henry Flores, I’m 17 years old, and I’m Salvadoran and American. I’m in high school and I’m passionate about programming.",
@@ -84,6 +259,16 @@
       wins_title: "Bisher erreicht",
       learning: "im Lernprozess",
       link_invite: "Zu deinem Server hinzufügen",
+      nav_commands: "Befehle",
+      commands_title: "Befehle",
+      commands_intro: "Alles, was meine Bots können. Tickr nutzt Slash-Befehle (/), Oryn ein Präfix (!).",
+      commands_legend: "Alles in [eckigen Klammern] ist optional.",
+      commands_legend_oryn: "Was in [eckigen Klammern] steht, gibst du selbst ein, zum Beispiel den Nutzer oder den Grund.",
+      commands_more: "…und weitere Moderationsbefehle.",
+      cmd_tabs_label: "Bot auswählen",
+      mascot_hi: "Hallo! Ich bin Oryn.",
+      mascot_label: "Oryn, das Maskottchen des Moderations-Bots",
+      mascot_close: "Oryn ausblenden",
       clock_tickr: "Seit der Erstellung von Tickr vergangen", clock_oryn: "Seit der Erstellung von Oryn vergangen",
       unit_days: "Tage", unit_hours: "Std.", unit_minutes: "Min.", unit_seconds: "Sek.",
       about_p1: "Ich bin Henry Flores, 17 Jahre alt, Salvadorianer und US-Amerikaner. Ich besuche die Oberstufe und programmiere mit Leidenschaft.",
@@ -107,6 +292,16 @@
       wins_title: "Fatto finora",
       learning: "in apprendimento",
       link_invite: "Aggiungi al tuo server",
+      nav_commands: "Comandi",
+      commands_title: "Comandi",
+      commands_intro: "Tutto quello che sanno fare i miei bot. Tickr usa i comandi slash (/) e Oryn usa un prefisso (!).",
+      commands_legend: "Ciò che è tra [parentesi quadre] è facoltativo.",
+      commands_legend_oryn: "Ciò che è tra [parentesi quadre] lo scrivi tu, ad esempio l’utente o il motivo.",
+      commands_more: "…e altri comandi di moderazione.",
+      cmd_tabs_label: "Scegli un bot",
+      mascot_hi: "Ciao! Sono Oryn.",
+      mascot_label: "Oryn, la mascotte del bot di moderazione",
+      mascot_close: "Nascondi Oryn",
       clock_tickr: "Tempo trascorso dalla creazione di Tickr", clock_oryn: "Tempo trascorso dalla creazione di Oryn",
       unit_days: "giorni", unit_hours: "ore", unit_minutes: "min", unit_seconds: "sec",
       about_p1: "Sono Henry Flores, ho 17 anni e sono salvadoregno e statunitense. Frequento le scuole superiori e sono appassionato di programmazione.",
@@ -130,6 +325,16 @@
       wins_title: "Réalisé jusqu’ici",
       learning: "en apprentissage",
       link_invite: "Ajouter à ton serveur",
+      nav_commands: "Commandes",
+      commands_title: "Commandes",
+      commands_intro: "Tout ce que mes bots savent faire. Tickr utilise des commandes slash (/) et Oryn un préfixe (!).",
+      commands_legend: "Ce qui est entre [crochets] est facultatif.",
+      commands_legend_oryn: "Ce qui est entre [crochets] est à saisir par toi, par exemple l’utilisateur ou le motif.",
+      commands_more: "…et d’autres commandes de modération.",
+      cmd_tabs_label: "Choisir un bot",
+      mascot_hi: "Salut\u00a0! Je suis Oryn.",
+      mascot_label: "Oryn, la mascotte du bot de modération",
+      mascot_close: "Masquer Oryn",
       clock_tickr: "Tickr a été créé il y a", clock_oryn: "Oryn a été créé il y a",
       unit_days: "jours", unit_hours: "heures", unit_minutes: "min", unit_seconds: "s",
       about_p1: "Je suis Henry Flores, j’ai 17 ans et je suis salvadorien et américain. Je suis lycéen et passionné de programmation.",
@@ -153,6 +358,16 @@
       wins_title: "Já concluído",
       learning: "aprendendo",
       link_invite: "Adicionar ao seu servidor",
+      nav_commands: "Comandos",
+      commands_title: "Comandos",
+      commands_intro: "Tudo o que meus bots sabem fazer. O Tickr usa comandos slash (/) e o Oryn usa um prefixo (!).",
+      commands_legend: "O que está entre [colchetes] é opcional.",
+      commands_legend_oryn: "O que está entre [colchetes] é o que você escreve, como o usuário ou o motivo.",
+      commands_more: "…e mais comandos de moderação.",
+      cmd_tabs_label: "Escolher um bot",
+      mascot_hi: "Olá! Eu sou o Oryn.",
+      mascot_label: "Oryn, a mascote do bot de moderação",
+      mascot_close: "Ocultar o Oryn",
       clock_tickr: "Tickr foi criado há", clock_oryn: "Oryn foi criado há",
       unit_days: "dias", unit_hours: "horas", unit_minutes: "min", unit_seconds: "seg",
       about_p1: "Sou Henry Flores, tenho 17 anos e sou salvadorenho e norte-americano. Estudo no ensino médio e sou apaixonado por programação.",
@@ -251,6 +466,7 @@
     {
       id: "oryn", year: "2026", cat: "bots", status: "progress", logo: "oryn.png",
       since: { at: "2026-12-04T21:16:50Z", key: "clock_oryn" },   // creado en ese momento
+      links: ORYN_INVITE ? [{ key: "link_invite", url: ORYN_INVITE }] : undefined,
       shot: {
         src: "oryn-banner.png", wide: true, w: 1400, h: 494,
         alt: {
@@ -345,5 +561,5 @@
     }
   ];
 
-  return { LANGS, UI, PROJECTS, SKILLS, CONTACT };
+  return { LANGS, UI, PROJECTS, COMMANDS, SKILLS, CONTACT };
 });

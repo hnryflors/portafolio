@@ -7,6 +7,9 @@
   const listEl = document.getElementById("project-list");
   const skillsEl = document.getElementById("skills");
   const CATEGORIES = ["all", "web", "bots", "oss"];
+  const cmdTabsEl = document.getElementById("cmd-tabs");
+  const cmdListEl = document.getElementById("cmd-list");
+  const cmdLegendEl = document.getElementById("cmd-legend");
 
   function getSaved() {
     try { return localStorage.getItem(STORE); } catch (e) { return null; }
@@ -26,6 +29,7 @@
 
   let lang = detect();
   let filter = "all";
+  let cmdBot = Object.keys(C.COMMANDS)[0];
 
   function t(key) {
     const own = C.UI[lang] && C.UI[lang][key];
@@ -180,6 +184,56 @@
     });
   }
 
+  // ----- Comandos de los bots -----
+  function renderCmdTabs() {
+    if (!cmdTabsEl) return;
+    cmdTabsEl.replaceChildren();
+    Object.keys(C.COMMANDS).forEach((id) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = C.COMMANDS[id].name;
+      btn.setAttribute("aria-pressed", String(id === cmdBot));
+      btn.addEventListener("click", () => {
+        cmdBot = id;
+        renderCmdTabs();
+        renderCommands(true);
+      });
+      cmdTabsEl.appendChild(btn);
+    });
+  }
+
+  function renderCommands(animate) {
+    if (!cmdListEl) return;
+    cmdListEl.replaceChildren();
+    cmdListEl.classList.toggle("static", !animate);
+    const bot = C.COMMANDS[cmdBot];
+    if (cmdLegendEl) cmdLegendEl.textContent = t(bot.legend || "commands_legend");
+    bot.items.forEach((it, i) => {
+      const row = document.createElement("div");
+      row.className = "cmd";
+      row.style.setProperty("--i", i);
+      const name = document.createElement("code");
+      name.className = "cmd-name";
+      name.textContent = it.cmd;
+      if (it.args) {
+        const args = document.createElement("span");
+        args.className = "cmd-args";
+        args.textContent = " " + it.args;
+        name.appendChild(args);
+      }
+      const desc = document.createElement("p");
+      desc.textContent = it.desc[lang];
+      row.append(name, desc);
+      cmdListEl.appendChild(row);
+    });
+    if (bot.more) {
+      const more = document.createElement("p");
+      more.className = "cmd-more";
+      more.textContent = t("commands_more");
+      cmdListEl.appendChild(more);
+    }
+  }
+
   // ----- Aplicar el idioma a toda la página -----
   function apply(animate) {
     document.documentElement.lang = lang;
@@ -190,6 +244,8 @@
     renderSkills();
     renderFilters();
     renderProjects(animate);
+    renderCmdTabs();
+    renderCommands(animate);
     window.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
   }
 

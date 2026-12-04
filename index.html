@@ -25,6 +25,7 @@
   <script src="script.js" defer></script>
   <script src="game.js" defer></script>
   <script src="counters.js" defer></script>
+  <script src="mascota.js" defer></script>
 </head>
 <body>
   <div class="progress" id="progress"></div>
@@ -46,6 +47,7 @@
       </div>
       <ul class="links">
         <li><a href="#proyectos" data-i18n="nav_projects">Proyectos</a></li>
+        <li><a href="#comandos" data-i18n="nav_commands">Comandos</a></li>
         <li><a href="#sobre-mi" data-i18n="nav_about">Sobre mí</a></li>
         <li><a href="#juego" data-i18n="nav_game">Juego</a></li>
         <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
@@ -77,6 +79,16 @@
         <div class="filters" id="filters" role="group" data-i18n-label="filter_label" aria-label="Filtrar proyectos"></div>
         <div id="project-list"></div>
         <noscript><p>Activa JavaScript para ver los proyectos. / Please enable JavaScript to see the projects.</p></noscript>
+      </div>
+    </section>
+
+    <section id="comandos">
+      <div class="wrap">
+        <h2 data-reveal data-i18n="commands_title">Comandos</h2>
+        <p class="intro" data-i18n="commands_intro">Todo lo que pueden hacer mis bots. Tickr usa comandos slash (/) y Oryn usa el prefijo (!).</p>
+        <div class="filters" id="cmd-tabs" role="group" data-i18n-label="cmd_tabs_label" aria-label="Elegir bot"></div>
+        <div id="cmd-list"></div>
+        <p class="cmd-legend" id="cmd-legend">Lo que va entre [corchetes] es opcional.</p>
       </div>
     </section>
 
@@ -132,6 +144,14 @@
       </div>
     </section>
   </main>
+
+  <aside class="mascot" id="mascot">
+    <p class="mascot-bubble" id="mascot-bubble" aria-hidden="true" data-i18n="mascot_hi">¡Hola! Soy Oryn.</p>
+    <button class="mascot-btn" id="mascot-btn" type="button" data-i18n-label="mascot_label" aria-label="Oryn, la mascota del bot de moderación">
+      <img src="oryn-animado.gif" alt="" width="320" height="400" decoding="async">
+    </button>
+    <button class="mascot-close" id="mascot-close" type="button" data-i18n-label="mascot_close" aria-label="Ocultar a Oryn">×</button>
+  </aside>
 
   <footer>
     <div class="wrap">© 2026 Henry Flores</div>

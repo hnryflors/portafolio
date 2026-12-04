@@ -8,6 +8,8 @@
   const scoreEl = document.getElementById("g-score");
   const timeEl = document.getElementById("g-time");
   const bestEl = document.getElementById("g-best");
+  const overlay = document.getElementById("overlay");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let score = 0;
   let timeLeft = ROUND_SECONDS;
@@ -34,6 +36,20 @@
     moveId = setTimeout(moveBug, life);
   }
 
+  // Oryn aparece en la pantalla final cuando haces un récord
+  function celebrate(on) {
+    const old = overlay.querySelector(".g-mascot");
+    if (old) old.remove();
+    if (!on) return;
+    const img = new Image();
+    img.className = "g-mascot";
+    img.src = reduceMotion ? "oryn-quieto.png" : "oryn-animado.gif";
+    img.alt = "";
+    img.width = 80;
+    img.height = 100;
+    overlay.insertBefore(img, msgEl);
+  }
+
   function start() {
     score = 0;
     timeLeft = ROUND_SECONDS;
@@ -41,6 +57,8 @@
     scoreEl.textContent = score;
     timeEl.textContent = timeLeft;
     msgEl.textContent = "";
+    celebrate(false);
+    document.body.classList.add("game-on");
     arena.classList.add("playing");
     moveBug();
     bug.focus({ preventScroll: true });
@@ -57,6 +75,7 @@
     clearInterval(timerId);
     clearTimeout(moveId);
     arena.classList.remove("playing");
+    document.body.classList.remove("game-on");
 
     const record = score > best;
     if (record) {
@@ -65,6 +84,7 @@
       try { localStorage.setItem("record-bug", String(best)); } catch (e) { /* sin guardar */ }
     }
     lastResult = { score, record };
+    celebrate(record && score > 0);
     startBtn.dataset.i18n = "game_again";
     startBtn.textContent = I18N.t("game_again");
     showResult();
