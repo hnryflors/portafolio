@@ -61,45 +61,6 @@ nameEl.querySelectorAll(".line").forEach((line) => {
   }
 });
 
-// ===== 4. Texto que se escribe y se borra (cambia con el idioma) =====
-const roleEl = document.getElementById("role");
-const roles = () => I18N.t("roles");
-let wordIndex = 0;
-let charCount = 0;
-let deleting = false;
-
-if (reduceMotion) {
-  roleEl.textContent = roles()[0];
-  window.addEventListener("langchange", () => { roleEl.textContent = roles()[0]; });
-} else {
-  roleEl.textContent = "";
-
-  function typeStep() {
-    const list = roles();
-    const word = list[wordIndex % list.length];
-    charCount += deleting ? -1 : 1;
-    roleEl.textContent = word.slice(0, charCount);
-
-    let delay = deleting ? 40 : 90;
-    if (!deleting && charCount === word.length) {
-      deleting = true;
-      delay = 1500;           // pausa con la palabra completa
-    } else if (deleting && charCount === 0) {
-      deleting = false;
-      wordIndex = (wordIndex + 1) % list.length;
-      delay = 350;
-    }
-    setTimeout(typeStep, delay);
-  }
-  setTimeout(typeStep, 1200);  // espera a que termine la entrada del nombre
-
-  // Al cambiar de idioma, empieza de nuevo con la primera palabra
-  window.addEventListener("langchange", () => {
-    wordIndex = 0; charCount = 0; deleting = false;
-    roleEl.textContent = "";
-  });
-}
-
 // ===== 5. Aparición suave al hacer scroll =====
 document.querySelectorAll(".skills li").forEach((li, i) => li.style.setProperty("--d", i * 70 + "ms"));
 

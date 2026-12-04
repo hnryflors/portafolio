@@ -121,6 +121,17 @@
         body.append(title, ul);
       }
 
+      if (p.shot) {
+        const shot = document.createElement("img");
+        shot.className = "proj-shot";
+        shot.src = p.shot.src;
+        shot.alt = p.shot.alt[lang];
+        shot.width = 492;
+        shot.height = 489;
+        shot.loading = "lazy";
+        body.appendChild(shot);
+      }
+
       if (p.links) {
         const links = document.createElement("div");
         links.className = "proj-links";

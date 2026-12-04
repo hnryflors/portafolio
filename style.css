@@ -123,8 +123,6 @@ button.theme-btn:hover { background: var(--ink); color: var(--bg); border-color:
 @keyframes rise { to { transform: none; } }
 
 .role { margin: 2rem 0 0; font: 700 clamp(1.4rem, 4vw, 2rem) / 1.2 "Bricolage Grotesque", system-ui, sans-serif; }
-.caret { display: inline-block; width: 3px; height: 1em; margin-left: 4px; vertical-align: -0.12em; background: currentColor; animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
 .lead { font-size: 1.2rem; max-width: 32rem; margin: 0.75rem 0 0; color: var(--muted); }
 
 .btn {
@@ -272,7 +270,7 @@ select.theme-btn:hover { border-color: var(--ink); }
 .arena.playing .overlay { display: none; }
 
 /* Logo junto al título de un proyecto (Tickr) */
-.proj-head { display: flex; align-items: center; gap: 0.9rem; }
+.proj-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.6rem; }
 .proj-logo { width: 3rem; height: 3rem; flex: none; display: block; border-radius: 50%; transition: box-shadow 0.35s; }
 .proj:hover .proj-logo { box-shadow: 0 0 0 2px var(--bg); }
 
@@ -282,3 +280,6 @@ select.theme-btn:hover { border-color: var(--ink); }
 .proj-link:hover { border-color: var(--ink); }
 .proj:hover .proj-link { color: var(--bg); border-color: var(--bg); }
 .proj:hover .proj-link:hover { background: var(--bg); color: var(--ink); }
+
+/* Captura dentro de un proyecto */
+.proj-shot { display: block; width: 100%; max-width: 26rem; height: auto; margin-top: 1.25rem; border: 1px solid var(--line); border-radius: 0.75rem; }
