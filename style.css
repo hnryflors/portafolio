@@ -283,3 +283,16 @@ select.theme-btn:hover { border-color: var(--ink); }
 
 /* Captura dentro de un proyecto */
 .proj-shot { display: block; width: 100%; max-width: 26rem; height: auto; margin-top: 1.25rem; border: 1px solid var(--line); border-radius: 0.75rem; }
+
+/* Banner ancho dentro de un proyecto (Oryn) */
+.proj-shot.wide { max-width: 40rem; }
+
+/* ===== Contador dentro de un proyecto ===== */
+.clock { margin-top: 1.25rem; max-width: 26rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 1rem; transition: color 0.35s, border-color 0.35s; }
+.proj .clock-title { margin: 0 0 0.6rem; font-weight: 500; font-size: 0.95rem; }
+.clock-digits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.clock-digits div { display: flex; flex-direction: column; line-height: 1.2; }
+.clock-digits strong { font: 800 clamp(1.5rem, 6vw, 2.1rem) / 1.1 "Bricolage Grotesque", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.clock-digits span { font-size: 0.85rem; color: var(--muted); transition: color 0.35s; }
+.proj:hover .clock { border-color: var(--bg); }
+.proj:hover .clock-digits span { color: var(--bg); }

@@ -121,13 +121,41 @@
         body.append(title, ul);
       }
 
+      if (p.since) {
+        const clock = document.createElement("div");
+        clock.className = "clock";
+        clock.dataset.since = p.since.at;
+        const titleId = "clock-" + p.id;
+        const title = document.createElement("p");
+        title.className = "clock-title";
+        title.id = titleId;
+        title.textContent = t(p.since.key);
+        const digits = document.createElement("div");
+        digits.className = "clock-digits";
+        digits.setAttribute("role", "timer");
+        digits.setAttribute("aria-labelledby", titleId);
+        [["d", "unit_days"], ["h", "unit_hours"], ["m", "unit_minutes"], ["s", "unit_seconds"]].forEach(([u, key]) => {
+          const cell = document.createElement("div");
+          const num = document.createElement("strong");
+          num.dataset.u = u;
+          num.textContent = "0";            // counters.js pone el valor real
+          const label = document.createElement("span");
+          label.textContent = t(key);
+          cell.append(num, label);
+          digits.appendChild(cell);
+        });
+        clock.append(title, digits);
+        body.appendChild(clock);
+      }
+
       if (p.shot) {
         const shot = document.createElement("img");
         shot.className = "proj-shot";
         shot.src = p.shot.src;
         shot.alt = p.shot.alt[lang];
-        shot.width = 492;
-        shot.height = 489;
+        shot.width = p.shot.w || 492;
+        shot.height = p.shot.h || 489;
+        if (p.shot.wide) shot.classList.add("wide");
         shot.loading = "lazy";
         body.appendChild(shot);
       }

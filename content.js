@@ -38,6 +38,8 @@
       wins_title: "Lo logrado",
       learning: "aprendiendo",
       link_invite: "Invitar a tu servidor",
+      clock_tickr: "Tickr fue creado hace", clock_oryn: "Oryn fue creado hace",
+      unit_days: "días", unit_hours: "horas", unit_minutes: "min", unit_seconds: "seg",
       about_p1: "Soy Henry Flores, tengo 17 años y soy salvadoreño y estadounidense. Estudio bachillerato y me apasiona la programación.",
       about_p2: "Programo en JavaScript, CSS y Python, y estoy aprendiendo TypeScript, Rust y otros lenguajes. Ya creé a Tickr, un bot de Discord para seguir la bolsa, y ahora me preparo para crear proyectos con bases de datos.",
       game_title: "Minijuego",
@@ -59,6 +61,8 @@
       wins_title: "What’s done so far",
       learning: "learning",
       link_invite: "Add to your server",
+      clock_tickr: "Tickr was created this long ago", clock_oryn: "Oryn was created this long ago",
+      unit_days: "days", unit_hours: "hours", unit_minutes: "min", unit_seconds: "sec",
       about_p1: "I’m Henry Flores, I’m 17 years old, and I’m Salvadoran and American. I’m in high school and I’m passionate about programming.",
       about_p2: "I code in JavaScript, CSS and Python, and I’m learning TypeScript, Rust and other languages. I’ve already built Tickr, a Discord bot for following the stock market, and now I’m getting ready to build projects with databases.",
       game_title: "Mini game",
@@ -80,6 +84,8 @@
       wins_title: "Bisher erreicht",
       learning: "im Lernprozess",
       link_invite: "Zu deinem Server hinzufügen",
+      clock_tickr: "Seit der Erstellung von Tickr vergangen", clock_oryn: "Seit der Erstellung von Oryn vergangen",
+      unit_days: "Tage", unit_hours: "Std.", unit_minutes: "Min.", unit_seconds: "Sek.",
       about_p1: "Ich bin Henry Flores, 17 Jahre alt, Salvadorianer und US-Amerikaner. Ich besuche die Oberstufe und programmiere mit Leidenschaft.",
       about_p2: "Ich programmiere in JavaScript, CSS und Python und lerne gerade TypeScript, Rust und weitere Sprachen. Mit Tickr, einem Discord-Bot zum Verfolgen der Börse, habe ich bereits ein Projekt umgesetzt, und jetzt bereite ich mich auf Projekte mit Datenbanken vor.",
       game_title: "Minispiel",
@@ -101,6 +107,8 @@
       wins_title: "Fatto finora",
       learning: "in apprendimento",
       link_invite: "Aggiungi al tuo server",
+      clock_tickr: "Tempo trascorso dalla creazione di Tickr", clock_oryn: "Tempo trascorso dalla creazione di Oryn",
+      unit_days: "giorni", unit_hours: "ore", unit_minutes: "min", unit_seconds: "sec",
       about_p1: "Sono Henry Flores, ho 17 anni e sono salvadoregno e statunitense. Frequento le scuole superiori e sono appassionato di programmazione.",
       about_p2: "Programmo in JavaScript, CSS e Python e sto imparando TypeScript, Rust e altri linguaggi. Ho già realizzato Tickr, un bot di Discord per seguire la borsa, e ora mi preparo a creare progetti con database.",
       game_title: "Minigioco",
@@ -122,6 +130,8 @@
       wins_title: "Réalisé jusqu’ici",
       learning: "en apprentissage",
       link_invite: "Ajouter à ton serveur",
+      clock_tickr: "Tickr a été créé il y a", clock_oryn: "Oryn a été créé il y a",
+      unit_days: "jours", unit_hours: "heures", unit_minutes: "min", unit_seconds: "s",
       about_p1: "Je suis Henry Flores, j’ai 17 ans et je suis salvadorien et américain. Je suis lycéen et passionné de programmation.",
       about_p2: "Je programme en JavaScript, en CSS et en Python, et j’apprends TypeScript, Rust et d’autres langages. J’ai déjà créé Tickr, un bot Discord pour suivre la bourse, et je me prépare maintenant à créer des projets avec des bases de données.",
       game_title: "Mini-jeu",
@@ -143,6 +153,8 @@
       wins_title: "Já concluído",
       learning: "aprendendo",
       link_invite: "Adicionar ao seu servidor",
+      clock_tickr: "Tickr foi criado há", clock_oryn: "Oryn foi criado há",
+      unit_days: "dias", unit_hours: "horas", unit_minutes: "min", unit_seconds: "seg",
       about_p1: "Sou Henry Flores, tenho 17 anos e sou salvadorenho e norte-americano. Estudo no ensino médio e sou apaixonado por programação.",
       about_p2: "Programo em JavaScript, CSS e Python e estou aprendendo TypeScript, Rust e outras linguagens. Já criei o Tickr, um bot do Discord para acompanhar a bolsa, e agora estou me preparando para criar projetos com bancos de dados.",
       game_title: "Minijogo",
@@ -172,6 +184,7 @@
     },
     {
       id: "bot", year: "2026", cat: "bots", status: "progress", logo: "tickr.png",
+      since: { at: "2026-12-04T03:16:50Z", key: "clock_tickr" },   // creado hace ~18 h al montar esto
       shot: {
         src: "tickr-ayuda.png",
         alt: {
@@ -232,6 +245,71 @@
           "Gráficos de linha e de velas com volume, de 1 dia a 5 anos",
           "Comparação do desempenho de 2 ou 3 ações, criptomoedas ou ETFs",
           "Botões e menus interativos nas mensagens"
+        ]
+      }
+    },
+    {
+      id: "oryn", year: "2026", cat: "bots", status: "progress", logo: "oryn.png",
+      since: { at: "2026-12-04T21:16:50Z", key: "clock_oryn" },   // creado en ese momento
+      shot: {
+        src: "oryn-banner.png", wide: true, w: 1400, h: 467,
+        alt: {
+          es: "Banner de Oryn: el robot mascota haciendo un saludo, junto a las palabras “Oryn, tu servidor, bajo control”",
+          en: "Oryn banner: the robot mascot giving a salute, next to the words “Oryn, your server, under control”",
+          de: "Oryn-Banner: das Roboter-Maskottchen salutiert neben den Worten „Oryn, dein Server unter Kontrolle“",
+          it: "Banner di Oryn: la mascotte robot che fa il saluto, accanto alle parole «Oryn, il tuo server sotto controllo»",
+          fr: "Bannière d’Oryn\u00a0: le robot mascotte faisant un salut, à côté des mots «\u00a0Oryn, ton serveur sous contrôle\u00a0»",
+          pt: "Banner do Oryn: o robô mascote fazendo continência, ao lado das palavras “Oryn, seu servidor sob controle”"
+        }
+      },
+      name: {
+        es: "Oryn, bot de moderación", en: "Oryn, a moderation bot", de: "Oryn, ein Moderations-Bot",
+        it: "Oryn, il bot di moderazione", fr: "Oryn, un bot de modération", pt: "Oryn, um bot de moderação"
+      },
+      desc: {
+        es: "Un bot de moderación para Discord: expulsa, banea y silencia a quien rompa las reglas, guarda el historial de advertencias de cada miembro y frena el spam y las palabras prohibidas por su cuenta. Lo programé en Python con discord.py y SQLite; con él aprendo sobre bases de datos, permisos y eventos de Discord. Su mascota, un pequeño robot, acompaña todos sus mensajes.",
+        en: "A moderation bot for Discord: it kicks, bans and mutes rule-breakers, keeps each member’s warning history, and stops spam and banned words on its own. I wrote it in Python with discord.py and SQLite; it’s how I’m learning about databases, permissions and Discord events. Its mascot, a small robot, goes along with all of its messages.",
+        de: "Ein Moderations-Bot für Discord: Er wirft Regelbrecher raus, sperrt oder stummschaltet sie, speichert den Verwarnungsverlauf jedes Mitglieds und stoppt Spam und verbotene Wörter von selbst. Ich habe ihn in Python mit discord.py und SQLite programmiert; damit lerne ich etwas über Datenbanken, Berechtigungen und Discord-Ereignisse. Sein Maskottchen, ein kleiner Roboter, begleitet alle seine Nachrichten.",
+        it: "Un bot di moderazione per Discord: espelle, banna e silenzia chi infrange le regole, tiene lo storico degli avvertimenti di ogni membro e blocca da solo spam e parole vietate. L’ho programmato in Python con discord.py e SQLite; con questo progetto imparo database, permessi ed eventi di Discord. La sua mascotte, un piccolo robot, accompagna tutti i suoi messaggi.",
+        fr: "Un bot de modération pour Discord\u00a0: il expulse, bannit et rend muets ceux qui enfreignent les règles, garde l’historique des avertissements de chaque membre et bloque de lui-même le spam et les mots interdits. Je l’ai programmé en Python avec discord.py et SQLite\u00a0; il me permet d’apprendre les bases de données, les permissions et les événements de Discord. Sa mascotte, un petit robot, accompagne tous ses messages.",
+        pt: "Um bot de moderação para o Discord: expulsa, bane e silencia quem quebra as regras, guarda o histórico de advertências de cada membro e barra spam e palavras proibidas por conta própria. Eu o programei em Python com discord.py e SQLite; com ele aprendo sobre bancos de dados, permissões e eventos do Discord. Sua mascote, um pequeno robô, acompanha todas as suas mensagens."
+      },
+      wins: {
+        es: [
+          "Comandos de moderación con prefijo: !kick, !ban, !timeout, !warn y más",
+          "Warns con historial guardado en SQLite y silencio automático al llegar a 3",
+          "Filtro de palabras y anti-spam que actúan solos",
+          "Registro de cada acción en un canal de logs, más bienvenidas y despedidas"
+        ],
+        en: [
+          "Prefix moderation commands: !kick, !ban, !timeout, !warn and more",
+          "Warnings with history stored in SQLite and an automatic mute at 3",
+          "Word filter and anti-spam that act on their own",
+          "Every action logged in a log channel, plus welcome and goodbye messages"
+        ],
+        de: [
+          "Moderationsbefehle mit Präfix: !kick, !ban, !timeout, !warn und mehr",
+          "Verwarnungen mit Verlauf in SQLite und automatischer Stummschaltung ab 3",
+          "Wortfilter und Anti-Spam, die von selbst eingreifen",
+          "Jede Aktion wird in einem Log-Kanal protokolliert, dazu Begrüßungs- und Abschiedsnachrichten"
+        ],
+        it: [
+          "Comandi di moderazione con prefisso: !kick, !ban, !timeout, !warn e altri",
+          "Avvertimenti con storico salvato in SQLite e silenziamento automatico al terzo",
+          "Filtro parole e anti-spam che agiscono da soli",
+          "Ogni azione registrata in un canale di log, più messaggi di benvenuto e addio"
+        ],
+        fr: [
+          "Commandes de modération avec préfixe\u00a0: !kick, !ban, !timeout, !warn et d’autres",
+          "Avertissements avec historique enregistré dans SQLite et mise en sourdine automatique au 3e",
+          "Filtre de mots et anti-spam qui agissent seuls",
+          "Chaque action consignée dans un salon de logs, avec des messages de bienvenue et d’au revoir"
+        ],
+        pt: [
+          "Comandos de moderação com prefixo: !kick, !ban, !timeout, !warn e outros",
+          "Advertências com histórico salvo em SQLite e silenciamento automático na 3ª",
+          "Filtro de palavras e antispam que agem sozinhos",
+          "Cada ação registrada em um canal de logs, além de mensagens de boas-vindas e despedida"
         ]
       }
     },
