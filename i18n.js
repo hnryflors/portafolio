@@ -121,6 +121,21 @@
         body.append(title, ul);
       }
 
+      if (p.links) {
+        const links = document.createElement("div");
+        links.className = "proj-links";
+        p.links.forEach((l) => {
+          const a = document.createElement("a");
+          a.className = "proj-link";
+          a.href = l.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = t(l.key);
+          links.appendChild(a);
+        });
+        body.appendChild(links);
+      }
+
       row.append(meta, body);
       listEl.appendChild(row);
     });
