@@ -1,0 +1,156 @@
+// ===== Idiomas, filtro de proyectos y habilidades =====
+(function () {
+  const C = window.CONTENT;
+  const STORE = "idioma";
+  const select = document.getElementById("lang");
+  const filtersEl = document.getElementById("filters");
+  const listEl = document.getElementById("project-list");
+  const skillsEl = document.getElementById("skills");
+  const CATEGORIES = ["all", "web", "bots", "oss"];
+
+  function getSaved() {
+    try { return localStorage.getItem(STORE); } catch (e) { return null; }
+  }
+  function save(value) {
+    try { localStorage.setItem(STORE, value); } catch (e) { /* sigue funcionando sin guardar */ }
+  }
+
+  // Idioma guardado > idioma del navegador > inglés
+  function detect() {
+    const saved = getSaved();
+    if (saved && C.LANGS[saved]) return saved;
+    const prefs = (navigator.languages || [navigator.language || "en"])
+      .map((l) => String(l).slice(0, 2).toLowerCase());
+    return prefs.find((l) => C.LANGS[l]) || "en";
+  }
+
+  let lang = detect();
+  let filter = "all";
+
+  function t(key) {
+    const own = C.UI[lang] && C.UI[lang][key];
+    return own !== undefined ? own : C.UI.es[key];
+  }
+
+  // Textos con singular y plural, por ejemplo "1 bug" / "5 bugs"
+  function plural(key, n) {
+    const forms = t(key);
+    let rule = "other";
+    try { rule = new Intl.PluralRules(lang).select(n); } catch (e) { /* usa "other" */ }
+    return (forms[rule] || forms.other).replace("{n}", n);
+  }
+
+  window.I18N = { get lang() { return lang; }, t, plural };
+
+  // ----- Habilidades (se crean una vez; luego solo cambia el texto) -----
+  const skillItems = C.SKILLS.map((s) => {
+    const li = document.createElement("li");
+    li.setAttribute("data-reveal", "");
+    skillsEl.appendChild(li);
+    return li;
+  });
+  function renderSkills() {
+    C.SKILLS.forEach((s, i) => {
+      skillItems[i].textContent = s.learning ? s.name + " (" + t("learning") + ")" : s.name;
+    });
+  }
+
+  // ----- Filtro de proyectos -----
+  function renderFilters() {
+    filtersEl.replaceChildren();
+    CATEGORIES.forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = t("cat_" + cat);
+      btn.setAttribute("aria-pressed", String(cat === filter));
+      btn.addEventListener("click", () => {
+        filter = cat;
+        renderFilters();
+        renderProjects(true);
+      });
+      filtersEl.appendChild(btn);
+    });
+  }
+
+  function renderProjects(animate) {
+    listEl.replaceChildren();
+    listEl.classList.toggle("static", !animate);
+    C.PROJECTS.filter((p) => filter === "all" || p.cat === filter).forEach((p, i) => {
+      const row = document.createElement("article");
+      row.className = "proj";
+      row.style.setProperty("--i", i);
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.appendChild(document.createTextNode(p.year));
+      meta.appendChild(document.createElement("br"));
+      meta.appendChild(document.createTextNode(t("status_" + p.status)));
+
+      const body = document.createElement("div");
+      const h3 = document.createElement("h3");
+      h3.textContent = p.name[lang];
+      const desc = document.createElement("p");
+      desc.textContent = p.desc[lang];
+      if (p.logo) {
+        const head = document.createElement("div");
+        head.className = "proj-head";
+        const img = document.createElement("img");
+        img.className = "proj-logo";
+        img.src = p.logo;
+        img.alt = "";
+        img.width = 48;
+        img.height = 48;
+        img.loading = "lazy";
+        head.append(img, h3);
+        body.append(head, desc);
+      } else {
+        body.append(h3, desc);
+      }
+
+      if (p.wins) {
+        const title = document.createElement("div");
+        title.className = "wins-title";
+        title.textContent = t("wins_title");
+        const ul = document.createElement("ul");
+        ul.className = "wins";
+        p.wins[lang].forEach((w) => {
+          const li = document.createElement("li");
+          li.textContent = w;
+          ul.appendChild(li);
+        });
+        body.append(title, ul);
+      }
+
+      row.append(meta, body);
+      listEl.appendChild(row);
+    });
+  }
+
+  // ----- Aplicar el idioma a toda la página -----
+  function apply(animate) {
+    document.documentElement.lang = lang;
+    document.title = t("doc_title");
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-label]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nLabel)); });
+    select.value = lang;
+    renderSkills();
+    renderFilters();
+    renderProjects(animate);
+    window.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
+  }
+
+  // Opciones del selector, cada idioma escrito en su propio idioma
+  Object.keys(C.LANGS).forEach((code) => {
+    const opt = document.createElement("option");
+    opt.value = code;
+    opt.textContent = C.LANGS[code];
+    select.appendChild(opt);
+  });
+  select.addEventListener("change", () => {
+    lang = select.value;
+    save(lang);
+    apply(false);
+  });
+
+  apply(true);
+})();

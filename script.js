@@ -12,11 +12,14 @@ function saveTheme(theme) {
 }
 function applyTheme(theme) {
   root.setAttribute("data-theme", theme);
-  themeBtn.textContent = theme === "dark" ? "Modo claro" : "Modo oscuro";
+  themeBtn.textContent = I18N.t(theme === "dark" ? "theme_to_light" : "theme_to_dark");
 }
 
 const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 applyTheme(getSavedTheme() || (systemDark ? "dark" : "light"));
+
+// Si cambia el idioma, el texto del botón también
+window.addEventListener("langchange", () => applyTheme(root.getAttribute("data-theme")));
 
 themeBtn.addEventListener("click", () => {
   const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -58,18 +61,22 @@ nameEl.querySelectorAll(".line").forEach((line) => {
   }
 });
 
-// ===== 4. Texto que se escribe y se borra =====
+// ===== 4. Texto que se escribe y se borra (cambia con el idioma) =====
 const roleEl = document.getElementById("role");
-const roles = ["estudiante", "curioso", "creativo", "constante", "programador en formación"];
+const roles = () => I18N.t("roles");
+let wordIndex = 0;
+let charCount = 0;
+let deleting = false;
 
-if (!reduceMotion) {
-  let wordIndex = 0;
-  let charCount = 0;
-  let deleting = false;
+if (reduceMotion) {
+  roleEl.textContent = roles()[0];
+  window.addEventListener("langchange", () => { roleEl.textContent = roles()[0]; });
+} else {
   roleEl.textContent = "";
 
   function typeStep() {
-    const word = roles[wordIndex];
+    const list = roles();
+    const word = list[wordIndex % list.length];
     charCount += deleting ? -1 : 1;
     roleEl.textContent = word.slice(0, charCount);
 
@@ -79,12 +86,18 @@ if (!reduceMotion) {
       delay = 1500;           // pausa con la palabra completa
     } else if (deleting && charCount === 0) {
       deleting = false;
-      wordIndex = (wordIndex + 1) % roles.length;
+      wordIndex = (wordIndex + 1) % list.length;
       delay = 350;
     }
     setTimeout(typeStep, delay);
   }
   setTimeout(typeStep, 1200);  // espera a que termine la entrada del nombre
+
+  // Al cambiar de idioma, empieza de nuevo con la primera palabra
+  window.addEventListener("langchange", () => {
+    wordIndex = 0; charCount = 0; deleting = false;
+    roleEl.textContent = "";
+  });
 }
 
 // ===== 5. Aparición suave al hacer scroll =====

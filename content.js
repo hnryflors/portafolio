@@ -1,0 +1,259 @@
+/*
+  Textos de la web: idiomas, proyectos y habilidades.
+*/
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.CONTENT = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+
+  // Idiomas disponibles (cada uno escrito en su propio idioma)
+  const LANGS = { es: "Español", en: "English", de: "Deutsch", it: "Italiano", fr: "Français", pt: "Português" };
+
+  const CONTACT = {
+    email: "hnryflorss@gmail.com",
+    github: "https://github.com/hnryflors",
+    instagram: "https://www.instagram.com/hnryorllana/"
+  };
+
+  const SKILLS = [
+    { name: "HTML" },
+    { name: "CSS" },
+    { name: "JavaScript" },
+    { name: "Python" },
+    { name: "TypeScript", learning: true },
+    { name: "Rust", learning: true }
+  ];
+
+  const UI = {
+    es: {
+      doc_title: "Henry Flores – Portafolio",
+      nav_projects: "Proyectos", nav_about: "Sobre mí", nav_game: "Juego", nav_contact: "Contacto",
+      theme_to_dark: "Modo oscuro", theme_to_light: "Modo claro", lang_label: "Idioma",
+      role_prefix: "Soy",
+      roles: ["estudiante", "curioso", "creativo", "constante", "programador en formación"],
+      hero_lead: "Aprendo a crear páginas web claras, simples y fáciles de usar.",
+      hero_cta: "Ver mis proyectos",
+      filter_label: "Filtrar proyectos",
+      cat_all: "Todos", cat_web: "Web", cat_bots: "Bots", cat_oss: "Código abierto",
+      status_progress: "En desarrollo", status_planned: "Planeado", status_done: "Terminado",
+      wins_title: "Lo logrado",
+      learning: "aprendiendo",
+      about_p1: "Soy Henry Flores, tengo 17 años y soy salvadoreño y estadounidense. Estudio bachillerato y me apasiona la programación.",
+      about_p2: "Programo en JavaScript y CSS, y estoy aprendiendo TypeScript, Rust y otros lenguajes. Me estoy preparando para crear proyectos con bases de datos y para trabajar con las APIs de Discord.",
+      game_title: "Minijuego",
+      game_intro: "Atrapa todos los bugs que puedas en 30 segundos. Cada vez aparecen más rápido.",
+      game_score: "Puntos", game_time: "Tiempo", game_best: "Récord",
+      game_start: "Empezar", game_again: "Jugar de nuevo", game_record_new: "¡Nuevo récord!",
+      game_result: { one: "¡Tiempo! Atrapaste {n} bug.", other: "¡Tiempo! Atrapaste {n} bugs." }
+    },
+    en: {
+      doc_title: "Henry Flores – Portfolio",
+      nav_projects: "Projects", nav_about: "About me", nav_game: "Game", nav_contact: "Contact",
+      theme_to_dark: "Dark mode", theme_to_light: "Light mode", lang_label: "Language",
+      role_prefix: "I’m",
+      roles: ["a student", "curious", "creative", "persistent", "a developer in training"],
+      hero_lead: "I’m learning to build websites that are clear, simple and easy to use.",
+      hero_cta: "See my projects",
+      filter_label: "Filter projects",
+      cat_all: "All", cat_web: "Web", cat_bots: "Bots", cat_oss: "Open source",
+      status_progress: "In progress", status_planned: "Planned", status_done: "Completed",
+      wins_title: "What’s done so far",
+      learning: "learning",
+      about_p1: "I’m Henry Flores, I’m 17 years old, and I’m Salvadoran and American. I’m in high school and I’m passionate about programming.",
+      about_p2: "I code in JavaScript and CSS, and I’m learning TypeScript, Rust and other languages. I’m getting ready to build projects with databases and to work with the Discord API.",
+      game_title: "Mini game",
+      game_intro: "Catch as many bugs as you can in 30 seconds. They show up faster and faster.",
+      game_score: "Score", game_time: "Time", game_best: "Best",
+      game_start: "Start", game_again: "Play again", game_record_new: "New record!",
+      game_result: { one: "Time’s up! You caught {n} bug.", other: "Time’s up! You caught {n} bugs." }
+    },
+    de: {
+      doc_title: "Henry Flores – Portfolio",
+      nav_projects: "Projekte", nav_about: "Über mich", nav_game: "Spiel", nav_contact: "Kontakt",
+      theme_to_dark: "Dunkelmodus", theme_to_light: "Hellmodus", lang_label: "Sprache",
+      role_prefix: "Ich bin",
+      roles: ["Schüler", "neugierig", "kreativ", "ausdauernd", "Programmierer in Ausbildung"],
+      hero_lead: "Ich lerne, Websites zu entwickeln, die klar, einfach und leicht zu bedienen sind.",
+      hero_cta: "Meine Projekte ansehen",
+      filter_label: "Projekte filtern",
+      cat_all: "Alle", cat_web: "Web", cat_bots: "Bots", cat_oss: "Open Source",
+      status_progress: "In Arbeit", status_planned: "Geplant", status_done: "Abgeschlossen",
+      wins_title: "Bisher erreicht",
+      learning: "im Lernprozess",
+      about_p1: "Ich bin Henry Flores, 17 Jahre alt, Salvadorianer und US-Amerikaner. Ich besuche die Oberstufe und programmiere mit Leidenschaft.",
+      about_p2: "Ich programmiere in JavaScript und CSS und lerne gerade TypeScript, Rust und weitere Sprachen. Ich bereite mich auf Projekte mit Datenbanken und auf die Arbeit mit der Discord-API vor.",
+      game_title: "Minispiel",
+      game_intro: "Fange in 30 Sekunden so viele Bugs wie möglich. Sie tauchen immer schneller auf.",
+      game_score: "Punkte", game_time: "Zeit", game_best: "Rekord",
+      game_start: "Starten", game_again: "Nochmal spielen", game_record_new: "Neuer Rekord!",
+      game_result: { one: "Zeit abgelaufen! Du hast {n} Bug gefangen.", other: "Zeit abgelaufen! Du hast {n} Bugs gefangen." }
+    },
+    it: {
+      doc_title: "Henry Flores – Portfolio",
+      nav_projects: "Progetti", nav_about: "Chi sono", nav_game: "Gioco", nav_contact: "Contatti",
+      theme_to_dark: "Modalità scura", theme_to_light: "Modalità chiara", lang_label: "Lingua",
+      role_prefix: "Sono",
+      roles: ["studente", "curioso", "creativo", "costante", "programmatore in formazione"],
+      hero_lead: "Sto imparando a creare siti web chiari, semplici e facili da usare.",
+      hero_cta: "Vedi i miei progetti",
+      filter_label: "Filtra i progetti",
+      cat_all: "Tutti", cat_web: "Web", cat_bots: "Bot", cat_oss: "Open source",
+      status_progress: "In corso", status_planned: "Pianificato", status_done: "Completato",
+      wins_title: "Fatto finora",
+      learning: "in apprendimento",
+      about_p1: "Sono Henry Flores, ho 17 anni e sono salvadoregno e statunitense. Frequento le scuole superiori e sono appassionato di programmazione.",
+      about_p2: "Programmo in JavaScript e CSS e sto imparando TypeScript, Rust e altri linguaggi. Mi sto preparando per realizzare progetti con database e per lavorare con le API di Discord.",
+      game_title: "Minigioco",
+      game_intro: "Cattura più bug che puoi in 30 secondi. Compaiono sempre più velocemente.",
+      game_score: "Punti", game_time: "Tempo", game_best: "Record",
+      game_start: "Inizia", game_again: "Gioca ancora", game_record_new: "Nuovo record!",
+      game_result: { one: "Tempo scaduto! Hai catturato {n} bug.", other: "Tempo scaduto! Hai catturato {n} bug." }
+    },
+    fr: {
+      doc_title: "Henry Flores – Portfolio",
+      nav_projects: "Projets", nav_about: "À propos", nav_game: "Jeu", nav_contact: "Contact",
+      theme_to_dark: "Mode sombre", theme_to_light: "Mode clair", lang_label: "Langue",
+      role_prefix: "Je suis",
+      roles: ["lycéen", "curieux", "créatif", "persévérant", "programmeur en formation"],
+      hero_lead: "J’apprends à créer des sites web clairs, simples et faciles à utiliser.",
+      hero_cta: "Voir mes projets",
+      filter_label: "Filtrer les projets",
+      cat_all: "Tous", cat_web: "Web", cat_bots: "Bots", cat_oss: "Open source",
+      status_progress: "En cours", status_planned: "Prévu", status_done: "Terminé",
+      wins_title: "Réalisé jusqu’ici",
+      learning: "en apprentissage",
+      about_p1: "Je suis Henry Flores, j’ai 17 ans et je suis salvadorien et américain. Je suis lycéen et passionné de programmation.",
+      about_p2: "Je programme en JavaScript et en CSS, et j’apprends TypeScript, Rust et d’autres langages. Je me prépare à créer des projets avec des bases de données et à travailler avec l’API de Discord.",
+      game_title: "Mini-jeu",
+      game_intro: "Attrape un maximum de bugs en 30 secondes. Ils apparaissent de plus en plus vite.",
+      game_score: "Score", game_time: "Temps", game_best: "Record",
+      game_start: "Commencer", game_again: "Rejouer", game_record_new: "Nouveau record\u00a0!",
+      game_result: { one: "Temps écoulé\u00a0! Tu as attrapé {n} bug.", other: "Temps écoulé\u00a0! Tu as attrapé {n} bugs." }
+    },
+    pt: {
+      doc_title: "Henry Flores – Portfólio",
+      nav_projects: "Projetos", nav_about: "Sobre mim", nav_game: "Jogo", nav_contact: "Contato",
+      theme_to_dark: "Modo escuro", theme_to_light: "Modo claro", lang_label: "Idioma",
+      role_prefix: "Sou",
+      roles: ["estudante", "curioso", "criativo", "constante", "programador em formação"],
+      hero_lead: "Estou aprendendo a criar sites claros, simples e fáceis de usar.",
+      hero_cta: "Ver meus projetos",
+      filter_label: "Filtrar projetos",
+      cat_all: "Todos", cat_web: "Web", cat_bots: "Bots", cat_oss: "Código aberto",
+      status_progress: "Em andamento", status_planned: "Planejado", status_done: "Concluído",
+      wins_title: "Já concluído",
+      learning: "aprendendo",
+      about_p1: "Sou Henry Flores, tenho 17 anos e sou salvadorenho e norte-americano. Estudo no ensino médio e sou apaixonado por programação.",
+      about_p2: "Programo em JavaScript e CSS e estou aprendendo TypeScript, Rust e outras linguagens. Estou me preparando para criar projetos com bancos de dados e trabalhar com a API do Discord.",
+      game_title: "Minijogo",
+      game_intro: "Pegue o máximo de bugs que conseguir em 30 segundos. Eles aparecem cada vez mais rápido.",
+      game_score: "Pontos", game_time: "Tempo", game_best: "Recorde",
+      game_start: "Começar", game_again: "Jogar novamente", game_record_new: "Novo recorde!",
+      game_result: { one: "O tempo acabou! Você pegou {n} bug.", other: "O tempo acabou! Você pegou {n} bugs." }
+    }
+  };
+
+  // cat: web | bots | oss      status: progress | planned | done
+  const PROJECTS = [
+    {
+      id: "portfolio", year: "2026", cat: "web", status: "progress",
+      name: {
+        es: "Mi portafolio", en: "My portfolio", de: "Mein Portfolio",
+        it: "Il mio portfolio", fr: "Mon portfolio", pt: "Meu portfólio"
+      },
+      desc: {
+        es: "Esta misma página: la diseñé con HTML, CSS y JavaScript para presentar quién soy y lo que estoy aprendiendo.",
+        en: "This very page: I built it with HTML, CSS and JavaScript to show who I am and what I’m learning.",
+        de: "Genau diese Seite: Ich habe sie mit HTML, CSS und JavaScript gebaut, um zu zeigen, wer ich bin und was ich lerne.",
+        it: "Questa stessa pagina: l’ho realizzata con HTML, CSS e JavaScript per mostrare chi sono e che cosa sto imparando.",
+        fr: "Cette page même\u00a0: je l’ai créée avec HTML, CSS et JavaScript pour présenter qui je suis et ce que j’apprends.",
+        pt: "Esta mesma página: eu a criei com HTML, CSS e JavaScript para mostrar quem sou e o que estou aprendendo."
+      }
+    },
+    {
+      id: "bot", year: "2026", cat: "bots", status: "progress", logo: "tickr.png",
+      name: {
+        es: "Tickr, bot de bolsa de valores", en: "Tickr, a stock market bot", de: "Tickr, ein Börsen-Bot",
+        it: "Tickr, il bot per la borsa", fr: "Tickr, un bot de bourse", pt: "Tickr, um bot de bolsa de valores"
+      },
+      desc: {
+        es: "Un bot de Discord para seguir la bolsa sin salir del servidor: muestra precios en vivo y gráficos de línea y de velas, y compara el rendimiento de varios activos. Lo programé en Python con discord.py y datos de Yahoo Finance; con él aprendo a trabajar con APIs, eventos y datos del mercado.",
+        en: "A Discord bot for following the stock market without leaving the server: it shows live prices, line and candlestick charts, and compares the performance of several assets. I wrote it in Python with discord.py and Yahoo Finance data; it’s how I’m learning to work with APIs, events and market data.",
+        de: "Ein Discord-Bot, mit dem man die Börse verfolgen kann, ohne den Server zu verlassen: Er zeigt aktuelle Kurse sowie Linien- und Kerzendiagramme und vergleicht die Entwicklung mehrerer Werte. Ich habe ihn in Python mit discord.py und Daten von Yahoo Finance programmiert; damit lerne ich, mit APIs, Ereignissen und Marktdaten zu arbeiten.",
+        it: "Un bot di Discord per seguire la borsa senza uscire dal server: mostra prezzi in tempo reale, grafici a linea e a candele e confronta il rendimento di più titoli. L’ho programmato in Python con discord.py e dati di Yahoo Finance; con questo progetto imparo a lavorare con le API, gli eventi e i dati di mercato.",
+        fr: "Un bot Discord pour suivre la bourse sans quitter le serveur\u00a0: il affiche les cours en direct, des graphiques en courbes et en chandeliers, et compare la performance de plusieurs actifs. Je l’ai programmé en Python avec discord.py et les données de Yahoo Finance\u00a0; il me permet d’apprendre à travailler avec les API, les événements et les données de marché.",
+        pt: "Um bot do Discord para acompanhar a bolsa sem sair do servidor: mostra preços em tempo real, gráficos de linha e de velas e compara o desempenho de vários ativos. Eu o programei em Python com discord.py e dados do Yahoo Finance; com ele aprendo a trabalhar com APIs, eventos e dados de mercado."
+      },
+      wins: {
+        es: [
+          "7 comandos slash: /ayuda, /precio, /grafico, /comparar, /buscar, /mercado y /top",
+          "Gráficos de línea y de velas con volumen, desde 1 día hasta 5 años",
+          "Comparación del rendimiento de 2 o 3 acciones, criptomonedas o ETFs",
+          "Botones y menús interactivos en los mensajes"
+        ],
+        en: [
+          "7 slash commands: /ayuda, /precio, /grafico, /comparar, /buscar, /mercado and /top",
+          "Line and candlestick charts with volume, from 1 day to 5 years",
+          "Performance comparison of 2 or 3 stocks, cryptocurrencies or ETFs",
+          "Interactive buttons and menus in the messages"
+        ],
+        de: [
+          "7 Slash-Befehle: /ayuda, /precio, /grafico, /comparar, /buscar, /mercado und /top",
+          "Linien- und Kerzendiagramme mit Handelsvolumen, von 1 Tag bis 5 Jahre",
+          "Vergleich der Entwicklung von 2 oder 3 Aktien, Kryptowährungen oder ETFs",
+          "Interaktive Schaltflächen und Menüs in den Nachrichten"
+        ],
+        it: [
+          "7 slash command: /ayuda, /precio, /grafico, /comparar, /buscar, /mercado e /top",
+          "Grafici a linea e a candele con volumi, da 1 giorno a 5 anni",
+          "Confronto del rendimento di 2 o 3 azioni, criptovalute o ETF",
+          "Pulsanti e menu interattivi nei messaggi"
+        ],
+        fr: [
+          "7 commandes slash\u00a0: /ayuda, /precio, /grafico, /comparar, /buscar, /mercado et /top",
+          "Graphiques en courbes et en chandeliers avec volumes, de 1 jour à 5 ans",
+          "Comparaison de la performance de 2 ou 3 actions, cryptomonnaies ou ETF",
+          "Boutons et menus interactifs dans les messages"
+        ],
+        pt: [
+          "7 comandos slash: /ayuda, /precio, /grafico, /comparar, /buscar, /mercado e /top",
+          "Gráficos de linha e de velas com volume, de 1 dia a 5 anos",
+          "Comparação do desempenho de 2 ou 3 ações, criptomoedas ou ETFs",
+          "Botões e menus interativos nas mensagens"
+        ]
+      }
+    },
+    {
+      id: "business", year: "2028", cat: "web", status: "planned",
+      name: {
+        es: "Plataforma web para un negocio", en: "Web platform for a business", de: "Webplattform für ein Unternehmen",
+        it: "Piattaforma web per un’attività", fr: "Plateforme web pour une entreprise", pt: "Plataforma web para um negócio"
+      },
+      desc: {
+        es: "Desarrollaré una web completa para un negocio real, con servidor, base de datos y cuentas de usuario con inicio de sesión. Para lograrlo, dominaré TypeScript y empezaré a programar en Rust.",
+        en: "I’ll build a complete website for a real business, with a server, a database and user accounts with login. To get there, I’ll master TypeScript and start programming in Rust.",
+        de: "Ich werde eine vollständige Website für ein echtes Unternehmen entwickeln, mit Server, Datenbank und Benutzerkonten mit Login. Dafür werde ich TypeScript meistern und anfangen, in Rust zu programmieren.",
+        it: "Svilupperò un sito web completo per un’attività reale, con server, database e account utente con accesso. Per riuscirci, padroneggerò TypeScript e comincerò a programmare in Rust.",
+        fr: "Je développerai un site web complet pour une entreprise réelle, avec serveur, base de données et comptes utilisateurs avec connexion. Pour y parvenir, je maîtriserai TypeScript et je commencerai à programmer en Rust.",
+        pt: "Vou desenvolver um site completo para um negócio real, com servidor, banco de dados e contas de usuário com login. Para isso, vou dominar o TypeScript e começar a programar em Rust."
+      }
+    },
+    {
+      id: "opensource", year: "2029", cat: "oss", status: "planned",
+      name: {
+        es: "Código abierto, webs y servidores", en: "Open source, websites and servers", de: "Open Source, Websites und Server",
+        it: "Open source, siti web e server", fr: "Open source, sites web et serveurs", pt: "Código aberto, sites e servidores"
+      },
+      desc: {
+        es: "Colaboraré en proyectos de código abierto junto a otros desarrolladores, y seguiré construyendo y publicando webs y servidores que otras personas puedan usar.",
+        en: "I’ll contribute to open-source projects alongside other developers, and keep building and publishing websites and servers that other people can use.",
+        de: "Ich werde gemeinsam mit anderen Entwicklern an Open-Source-Projekten mitarbeiten und weiterhin Websites und Server bauen und veröffentlichen, die andere Menschen nutzen können.",
+        it: "Collaborerò a progetti open source insieme ad altri sviluppatori e continuerò a creare e pubblicare siti web e server che altre persone possano usare.",
+        fr: "Je contribuerai à des projets open source aux côtés d’autres développeurs, et je continuerai à créer et à publier des sites web et des serveurs que d’autres personnes pourront utiliser.",
+        pt: "Vou colaborar em projetos de código aberto junto com outros desenvolvedores e continuar criando e publicando sites e servidores que outras pessoas possam usar."
+      }
+    }
+  ];
+
+  return { LANGS, UI, PROJECTS, SKILLS, CONTACT };
+});

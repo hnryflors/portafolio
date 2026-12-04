@@ -10,7 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="game.js" defer></script>
 </head>
 <body>
   <div class="progress" id="progress"></div>
@@ -26,11 +29,15 @@
           <polygon class="h" style="--n:4" points="650,636 849,636 817,688 625,688"/>
         </svg>
       </a>
-      <ul>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-        <li><button class="theme-btn" id="theme-btn" type="button">Modo oscuro</button></li>
+      <div class="ctrl">
+        <select class="theme-btn" id="lang" data-i18n-label="lang_label" aria-label="Idioma"></select>
+        <button class="theme-btn" id="theme-btn" type="button">Modo oscuro</button>
+      </div>
+      <ul class="links">
+        <li><a href="#proyectos" data-i18n="nav_projects">Proyectos</a></li>
+        <li><a href="#sobre-mi" data-i18n="nav_about">Sobre mí</a></li>
+        <li><a href="#juego" data-i18n="nav_game">Juego</a></li>
+        <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
       </ul>
     </nav>
   </header>
@@ -39,9 +46,9 @@
     <section class="hero" id="inicio">
       <div class="wrap">
         <h1 id="name"><span class="line">Henry</span><span class="line">Flores</span></h1>
-        <p class="role">Soy <span id="role">estudiante</span><span class="caret" aria-hidden="true"></span></p>
-        <p class="lead">Aprendo a crear páginas web claras, simples y fáciles de usar.</p>
-        <a class="btn" href="#proyectos">Ver mis proyectos</a>
+        <p class="role"><span data-i18n="role_prefix">Soy</span> <span id="role">estudiante</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="lead" data-i18n="hero_lead">Aprendo a crear páginas web claras, simples y fáciles de usar.</p>
+        <a class="btn" href="#proyectos" data-i18n="hero_cta">Ver mis proyectos</a>
       </div>
     </section>
 
@@ -55,56 +62,57 @@
 
     <section id="proyectos">
       <div class="wrap">
-        <h2 data-reveal>Proyectos</h2>
-        <article class="proj" data-reveal>
-          <div class="meta">2026<br>Sitio web</div>
-          <div>
-            <h3>Mi portafolio</h3>
-            <p>Esta misma página: la diseñé con HTML, CSS y JavaScript para presentar quién soy y lo que estoy aprendiendo.</p>
-          </div>
-        </article>
-        <article class="proj" data-reveal>
-          <div class="meta">2027<br>Planeado</div>
-          <div>
-            <h3>Bot de Discord</h3>
-            <p>Crearé un bot con comandos propios, moderación básica y respuestas automáticas. Con él aprenderé a trabajar con APIs y eventos, y a mantener un programa funcionando en línea.</p>
-          </div>
-        </article>
-        <article class="proj" data-reveal>
-          <div class="meta">2028<br>Planeado</div>
-          <div>
-            <h3>Plataforma web para un negocio</h3>
-            <p>Desarrollaré una web completa para un negocio real, con servidor, base de datos y cuentas de usuario con inicio de sesión. Para lograrlo, dominaré TypeScript y empezaré a programar en Rust.</p>
-          </div>
-        </article>
-        <article class="proj" data-reveal>
-          <div class="meta">2029<br>Planeado</div>
-          <div>
-            <h3>Código abierto, webs y servidores</h3>
-            <p>Colaboraré en proyectos de código abierto junto a otros desarrolladores, y seguiré construyendo y publicando webs y servidores que otras personas puedan usar.</p>
-          </div>
-        </article>
+        <h2 data-reveal data-i18n="nav_projects">Proyectos</h2>
+        <div class="filters" id="filters" role="group" data-i18n-label="filter_label" aria-label="Filtrar proyectos"></div>
+        <div id="project-list"></div>
+        <noscript><p>Activa JavaScript para ver los proyectos. / Please enable JavaScript to see the projects.</p></noscript>
       </div>
     </section>
 
     <section id="sobre-mi">
       <div class="wrap">
-        <h2 data-reveal>Sobre mí</h2>
+        <h2 data-reveal data-i18n="nav_about">Sobre mí</h2>
         <div class="about">
           <div data-reveal>
-            <p>Soy Henry Flores, tengo 17 años y soy salvadoreño y estadounidense. Estudio bachillerato y me apasiona la programación.</p>
-            <p>Programo en JavaScript y CSS, y estoy aprendiendo TypeScript, Rust y otros lenguajes. Me estoy preparando para crear proyectos con bases de datos y para trabajar con las APIs de Discord.</p>
+            <p data-i18n="about_p1">Soy Henry Flores, tengo 17 años y soy salvadoreño y estadounidense. Estudio bachillerato y me apasiona la programación.</p>
+            <p data-i18n="about_p2">Programo en JavaScript y CSS, y estoy aprendiendo TypeScript, Rust y otros lenguajes. Me estoy preparando para crear proyectos con bases de datos y para trabajar con las APIs de Discord.</p>
           </div>
-          <ul class="skills">
-            <li data-reveal>HTML</li><li data-reveal>CSS</li><li data-reveal>JavaScript</li><li data-reveal>TypeScript (aprendiendo)</li><li data-reveal>Rust (aprendiendo)</li>
-          </ul>
+          <ul class="skills" id="skills"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="juego">
+      <div class="wrap">
+        <h2 data-reveal data-i18n="game_title">Minijuego</h2>
+        <p class="game-intro" data-i18n="game_intro">Atrapa todos los bugs que puedas en 30 segundos. Cada vez aparecen más rápido.</p>
+        <div class="stats">
+          <div><span data-i18n="game_score">Puntos</span><strong id="g-score">0</strong></div>
+          <div><span data-i18n="game_time">Tiempo</span><strong id="g-time">30</strong></div>
+          <div><span data-i18n="game_best">Récord</span><strong id="g-best">0</strong></div>
+        </div>
+        <div class="arena" id="arena">
+          <button class="bug" id="bug" type="button" aria-label="Bug">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <ellipse cx="24" cy="28" rx="10" ry="13" fill="currentColor"/>
+              <circle cx="24" cy="12" r="6" fill="currentColor"/>
+              <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none">
+                <path d="M14 22L4 16M14 30L3 30M15 38L5 45M34 22L44 16M34 30L45 30M33 38L43 45M21 7L17 1M27 7L31 1"/>
+              </g>
+              <path d="M24 17v22" stroke="var(--bg)" stroke-width="2" fill="none"/>
+            </svg>
+          </button>
+          <div class="overlay" id="overlay">
+            <p id="g-msg" aria-live="polite"></p>
+            <button class="btn" id="g-start" type="button" data-i18n="game_start">Empezar</button>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="contacto">
       <div class="wrap">
-        <h2 data-reveal>Contacto</h2>
+        <h2 data-reveal data-i18n="nav_contact">Contacto</h2>
         <a class="mail" data-reveal href="mailto:hnryflorss@gmail.com">hnryflorss@gmail.com</a>
         <div class="links" data-reveal>
           <a href="https://github.com/hnryflors" target="_blank" rel="noopener noreferrer">GitHub</a>

@@ -1,5 +1,6 @@
 /* ===== Colores (cámbialos aquí) ===== */
 :root {
+  color-scheme: light;
   --bg: #ffffff;
   --ink: #111111;
   --muted: #6b6b6b;
@@ -10,6 +11,7 @@
 /* Modo oscuro: automático según el dispositivo... */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #0c0c0c;
     --ink: #f5f5f5;
     --muted: #9a9a9a;
@@ -19,6 +21,7 @@
 
 /* ...o elegido con el botón (lo activa script.js) */
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0c0c0c;
   --ink: #f5f5f5;
   --muted: #9a9a9a;
@@ -72,7 +75,11 @@ h1, h2, h3 {
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-nav { display: flex; justify-content: space-between; align-items: center; padding-top: 0.9rem; padding-bottom: 0.9rem; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; padding-top: 0.9rem; padding-bottom: 0.9rem; }
+.logo { margin-right: auto; }
+.ctrl { display: flex; align-items: center; gap: 0.5rem; order: 1; }
+nav ul.links { order: 3; width: 100%; gap: 1.25rem; overflow-x: auto; white-space: nowrap; padding-bottom: 0.15rem; }
+@media (min-width: 56rem) { nav ul.links { order: 0; width: auto; gap: 1.5rem; overflow: visible; } }
 nav ul { display: flex; align-items: center; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
 nav ul a { text-decoration: none; font-weight: 500; padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) 0 100% / 0% 2px no-repeat; transition: background-size 0.35s var(--ease); }
 nav ul a:hover,
@@ -99,7 +106,7 @@ nav ul a[aria-current="true"] { background-size: 100% 2px; }
   cursor: pointer;
   transition: background 0.3s, color 0.3s, border-color 0.3s;
 }
-.theme-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button.theme-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 /* ===== Inicio ===== */
 .hero { position: relative; isolation: isolate; padding: 5rem 0 6rem; overflow: hidden; }
@@ -223,3 +230,48 @@ footer { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
   .ch { transform: none; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* ===== Selector de idioma ===== */
+select.theme-btn { padding-right: 0.6rem; }
+select.theme-btn:hover { border-color: var(--ink); }
+
+/* ===== Filtro de proyectos ===== */
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 2rem; }
+.filters button { font: inherit; font-weight: 500; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 2rem; padding: 0.35rem 1rem; cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+.filters button:hover { border-color: var(--ink); }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+#project-list { border-top: 1px solid var(--line); margin-inline: -1rem; }
+#project-list .proj { margin-inline: 0; }
+.proj { animation: enter 0.5s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+#project-list.static .proj { animation: none; }
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } }
+
+/* Lo logrado (bot de Discord) */
+.wins-title { margin-top: 1rem; font-weight: 500; transition: color 0.35s; }
+.wins { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.35rem; max-width: 40rem; }
+.wins li { position: relative; padding-left: 1.1rem; transition: color 0.35s; }
+.wins li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: currentColor; }
+.proj:hover .wins-title,
+.proj:hover .wins li { color: var(--bg); }
+
+/* ===== Minijuego ===== */
+.game-intro { max-width: 36rem; color: var(--muted); margin: -1rem 0 1.5rem; }
+.stats { display: flex; gap: 2rem; margin-bottom: 1rem; }
+.stats div { display: flex; flex-direction: column; line-height: 1.2; }
+.stats span { font-size: 0.9rem; color: var(--muted); }
+.stats strong { font: 800 1.8rem / 1.1 "Bricolage Grotesque", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.arena { position: relative; height: clamp(16rem, 55vw, 22rem); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; touch-action: manipulation; background: radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 22px 22px; }
+.bug { position: absolute; left: 0; top: 0; width: 3.2rem; height: 3.2rem; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; display: none; }
+.bug svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.arena.playing .bug { display: block; }
+.bug.pop { animation: pop 0.25s var(--ease); }
+@keyframes pop { from { transform: scale(0.3); opacity: 0.2; } }
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1rem; text-align: center; background: color-mix(in srgb, var(--bg) 82%, transparent); }
+.overlay p { margin: 0; font-weight: 500; }
+.overlay .btn { margin-top: 0; font: inherit; font-weight: 500; cursor: pointer; }
+.arena.playing .overlay { display: none; }
+
+/* Logo junto al título de un proyecto (Tickr) */
+.proj-head { display: flex; align-items: center; gap: 0.9rem; }
+.proj-logo { width: 3rem; height: 3rem; flex: none; display: block; border-radius: 50%; transition: box-shadow 0.35s; }
+.proj:hover .proj-logo { box-shadow: 0 0 0 2px var(--bg); }
