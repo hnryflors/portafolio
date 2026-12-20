@@ -25,6 +25,7 @@
   <script src="script.js" defer></script>
   <script src="game.js" defer></script>
   <script src="counters.js" defer></script>
+  <script src="status.js" defer></script>
   <script src="mascota.js" defer></script>
 </head>
 <body>
@@ -48,6 +49,7 @@
       <ul class="links">
         <li><a href="#proyectos" data-i18n="nav_projects">Proyectos</a></li>
         <li><a href="#comandos" data-i18n="nav_commands">Comandos</a></li>
+        <li><a href="#estado" data-i18n="nav_estado">Estado</a></li>
         <li><a href="#sobre-mi" data-i18n="nav_about">Sobre mí</a></li>
         <li><a href="#juego" data-i18n="nav_game">Juego</a></li>
         <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
@@ -89,6 +91,18 @@
         <div class="filters" id="cmd-tabs" role="group" data-i18n-label="cmd_tabs_label" aria-label="Elegir bot"></div>
         <div id="cmd-list"></div>
         <p class="cmd-legend" id="cmd-legend">Lo que va entre [corchetes] es opcional.</p>
+      </div>
+    </section>
+
+    <section id="estado">
+      <div class="wrap">
+        <h2 data-reveal data-i18n="estado_title">Estado</h2>
+        <p class="intro" data-i18n="estado_intro">El estado en vivo de mis bots, Oryn y Tickr.</p>
+        <div class="estado-grid" id="estado-grid" data-reveal></div>
+        <div class="estado-foot">
+          <button id="estado-refresh" type="button" data-i18n="bot_refresh">Actualizar</button>
+          <span id="estado-pausa" hidden data-i18n="bot_paused">Actualización automática en pausa</span>
+        </div>
       </div>
     </section>
 

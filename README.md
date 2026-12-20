@@ -25,6 +25,14 @@ Mi portafolio personal: una página web sencilla y rápida, hecha solo con HTML,
 | `game.js` | El minijuego (y Oryn celebrando el récord) |
 | `mascota.js` | Oryn saludando en la esquina |
 | `counters.js` | Los contadores de Tickr y Oryn (las fechas están en `content.js`, en el campo `since` de cada proyecto) |
+| `status.js` | La sección «Estado»: pide el estado de Oryn y Tickr a la API y dibuja una tarjeta por bot |
+
+## Estado en línea (Oryn y Tickr)
+La sección «Estado» lee `GET /v1/status` de un Worker de Cloudflare (la dirección está al principio de `status.js`, en `API_URL`).
+Solo lee y muestra tres cosas por bot: estado, desde cuándo y cuándo llegó su última señal. Se consulta una vez cuando la sección
+se acerca a la pantalla y después cada minuto, solo mientras se ve y la pestaña está abierta; tras 15 minutos seguidos se pausa
+(el botón «Actualizar» sigue). Si la API no responde, las dos tarjetas dicen «Sin datos», nunca «Fuera de línea».
+Abierta como archivo (`file://`) el navegador bloquea la consulta y verás «Sin datos»: es lo esperado.
 
 ## Agregar un proyecto
 Abre `content.js` y añade un objeto a la lista `PROJECTS`, copiando uno que ya exista. Los textos se escriben una vez por idioma.

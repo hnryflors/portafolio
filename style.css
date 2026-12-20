@@ -325,3 +325,40 @@ select.theme-btn:hover { border-color: var(--ink); }
 
 /* Oryn celebra el récord en el minijuego */
 .g-mascot { height: 5.5rem; width: auto; border-radius: 0.75rem; animation: pop 0.4s var(--ease); }
+
+/* ===== Estado en línea ===== */
+:root {
+  --st-online: #14723a; --st-degraded: #8a5a00; --st-offline: #b42318; --st-maint: #1d5fbf; --st-nodata: #5f5f5f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --st-online: #4cc27a; --st-degraded: #e3b341; --st-offline: #ff7b72; --st-maint: #79b8ff; --st-nodata: #a0a0a0;
+  }
+}
+:root[data-theme="dark"] {
+  --st-online: #4cc27a; --st-degraded: #e3b341; --st-offline: #ff7b72; --st-maint: #79b8ff; --st-nodata: #a0a0a0;
+}
+.estado-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 40rem) { .estado-grid { grid-template-columns: 1fr 1fr; } }
+.estado-card { --tono: var(--st-nodata); display: grid; gap: 0.6rem; align-content: start; padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-radius: 1rem; min-width: 0; }
+.estado-card[data-estado="ONLINE"] { --tono: var(--st-online); }
+.estado-card[data-estado="DEGRADED"] { --tono: var(--st-degraded); }
+.estado-card[data-estado="OFFLINE"] { --tono: var(--st-offline); }
+.estado-card[data-estado="MAINTENANCE"] { --tono: var(--st-maint); }
+.estado-card header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+.estado-card h3 { font-size: 1.6rem; }
+.estado-rol { color: var(--muted); font-size: 0.95rem; }
+.estado-badge { display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content; max-width: 100%; margin: 0; padding: 0.3rem 0.9rem 0.3rem 0.6rem; border: 1px solid var(--tono); border-radius: 2rem; color: var(--tono); background: color-mix(in srgb, var(--tono) 12%, var(--bg)); font-weight: 500; }
+.estado-badge svg { width: 1.3rem; height: 1.3rem; flex: none; }
+.estado-ayuda { margin: 0; color: var(--muted); min-height: 1.6em; }
+.estado-meta { display: grid; gap: 0.15rem; margin: 0.25rem 0 0; font-size: 0.95rem; }
+.estado-meta div { display: flex; flex-wrap: wrap; gap: 0.1rem 0.5rem; }
+.estado-meta div[hidden] { display: none; }
+.estado-meta dt { color: var(--muted); }
+.estado-meta dt::after { content: ":"; }
+.estado-meta dd { margin: 0; }
+.estado-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.25rem; color: var(--muted); }
+.estado-foot [hidden] { display: none; }
+.estado-foot button { font: inherit; font-weight: 500; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 2rem; padding: 0.35rem 1rem; cursor: pointer; transition: border-color 0.3s; }
+.estado-foot button:hover:not(:disabled) { border-color: var(--ink); }
+.estado-foot button:disabled { opacity: 0.5; cursor: default; }
